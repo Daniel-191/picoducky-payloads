@@ -1,0 +1,31 @@
+REM Windows Information Gathering
+REM Collects system information and saves to desktop
+REM Target: Windows 10/11
+REM NOTE: For authorized security testing only
+
+DELAY 2000
+GUI r
+DELAY 500
+STRING powershell -WindowStyle Hidden
+ENTER
+DELAY 1000
+STRING $output = "$env:USERPROFILE\Desktop\system-info.txt";
+ENTER
+STRING "=== System Information ===" | Out-File $output;
+ENTER
+STRING systeminfo | Out-File $output -Append;
+ENTER
+STRING "=== Network Configuration ===" | Out-File $output -Append;
+ENTER
+STRING ipconfig /all | Out-File $output -Append;
+ENTER
+STRING "=== Running Processes ===" | Out-File $output -Append;
+ENTER
+STRING Get-Process | Out-File $output -Append;
+ENTER
+STRING "=== Current User ===" | Out-File $output -Append;
+ENTER
+STRING whoami | Out-File $output -Append;
+ENTER
+STRING exit
+ENTER

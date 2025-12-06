@@ -1,0 +1,16 @@
+REM Opens Hidden PowerShell Window
+REM Can be used as a base for other payloads
+REM Target: Windows 10/11
+
+DELAY 2000
+GUI r
+DELAY 500
+STRING powershell -WindowStyle Hidden -ExecutionPolicy Bypass
+ENTER
+DELAY 1000
+REM Insert your PowerShell commands below
+STRING Write-Host "Hidden PowerShell is running..."
+ENTER
+DELAY 2000
+STRING exit
+ENTER

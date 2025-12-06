@@ -1,0 +1,16 @@
+REM Simple Test Payload for Pico Ducky
+REM Tests basic keyboard functionality
+REM Author: Pico Ducky User
+REM Target: Windows/Linux/Mac
+
+DELAY 1000
+GUI r
+DELAY 500
+STRING notepad
+ENTER
+DELAY 1000
+STRING Hello from Pico Ducky!
+ENTER
+STRING This is a test payload.
+ENTER
+STRING If you can see this, your device is working correctly.

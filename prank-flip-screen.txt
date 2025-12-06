@@ -1,0 +1,7 @@
+REM Prank - Flip Screen (Harmless)
+REM Flips the screen upside down on Windows
+REM Target: Windows (Intel Graphics)
+REM Press Ctrl+Alt+Up to fix
+
+DELAY 1000
+CTRL ALT DOWN

