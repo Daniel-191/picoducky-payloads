@@ -53,6 +53,24 @@ A comprehensive collection of DuckyScript 1.0 payloads for the Raspberry Pi Pico
 
 **Note:** Discord webhook payloads require you to replace `YOUR_DISCORD_WEBHOOK_URL_HERE` with your actual webhook URL.
 
+### Remote Access & Offensive Security
+
+| Payload | Description | Risk Level |
+|---------|-------------|------------|
+| `reverse-shell-powershell.txt` | PowerShell reverse shell - connects back to attacker | HIGH |
+| `reverse-shell-powershell-stealth.txt` | Hidden PowerShell reverse shell | HIGH |
+| `reverse-shell-netcat.txt` | Netcat reverse shell - downloads nc.exe and connects back | HIGH |
+
+**IMPORTANT:** Reverse shells require attacker machine running listener (e.g., `nc -lvnp 4444`). Replace `ATTACKER_IP` and `ATTACKER_PORT` placeholders before use.
+
+### Social Engineering
+
+| Payload | Description | Risk Level |
+|---------|-------------|------------|
+| `fake-login-prompt.txt` | Fake Windows credential prompt to capture passwords | HIGH |
+
+**Note:** Social engineering payloads are for authorized security awareness training only.
+
 ### Denial of Service (DESTRUCTIVE)
 
 | Payload | Description | Risk Level |

